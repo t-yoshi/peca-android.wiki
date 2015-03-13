@@ -14,7 +14,7 @@
   
 
  * PeerCastを開始する。
-```
+```java
 //アプリのメイン・アクティビティ
   
 public class YourMainActivity extends Activity 
@@ -64,7 +64,7 @@ public class YourMainActivity extends Activity
  
  
  * 動作ポートを取得する例 
-```
+```java
  
 @Override
 public void onConnectPeerCastService() {
@@ -81,11 +81,9 @@ public void onConnectPeerCastService() {
 }
 ```
   
-<br>
   
  * アクティブなチャンネル情報を取得する例 
-```
-  
+```java
 pecaController.sendCommand(PeerCastService.MSG_GET_CHANNELS,
   new PeerCastServiceController.OnServiceResultListener() {
     @Override
@@ -99,7 +97,7 @@ pecaController.sendCommand(PeerCastService.MSG_GET_CHANNELS,
 
 ###動作権限
  AndroidManifest.xmlにネット接続の権限を追加します。  
-```
+```xml
   <uses-permission android:name="android.permission.INTERNET" />
 ```
  
