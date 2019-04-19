@@ -1,6 +1,54 @@
-##開発者向けの情報
+## 開発者向けの情報 (v3.0-)
+   
+   
+### PeerCast for Androidを自分のアプリから制御するには
+ jitpackを用いて[libpeercast](https://jitpack.io/#t-yoshi/peca-android/3.0.0-alpha00)をインポートしてください。  
+PeerCastControllerでサービスに接続することができます。 
 
-###ストリームを再生するには
+   ```kotlin
+//アプリのメイン・アクティビティ
+class YourMainActivity : Activity(), PeerCastController.EventListener {
+
+    private lateinit var pecaController: PeerCastController 
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        pecaController = PeerCastController.from(this)
+
+        //開始・終了時に呼ばれるイベントリスナーを登録。
+        pecaController.addEventListener(this)
+
+        //もし、インストールされていれば、
+        if (pecaController.isInstalled) {
+            //PeerCastを開始します。
+            pecaController.bindService()
+        }
+    }
+
+
+    override fun onDestroy() {
+        //アプリ終了なのでアンバインドする。
+        if (pecaController.isConnected)
+            pecaController.unbindService()
+        super.onDestroy()
+    }
+
+    override fun onConnectService(controller: PeerCastController) {
+        //bindServiceに成功した場合に呼ばれます。
+        Log.i(TAG, "PeerCastが開始されました。")
+    }
+
+    override fun onDisconnectService(controller: PeerCastController) {
+        //アンバインドした後、またはサービスがKillされた場合に呼ばれます。
+        Log.i(TAG, "PeerCastが停止しました。")
+    }
+}
+```
+
+  
+
+### ストリームを再生するには
   vlcやMX等、ffmpeg系動画プレーヤーで視聴するにはリンクをmms://ではなく、<br><br>
     **mmsh**://localhost:7144/stream/1234..DF.wmv?tip=xxx:7144<br> <br>
   としてMMS(HTTP)で開くのが良いです。<br>
@@ -8,7 +56,7 @@
 
 <br>
 
-###PeerCast for Androidを自分のアプリから制御するには
+
 
 クラス[PeerCastServiceController](https://github.com/t-yoshi/peca-android/blob/master/app/src/main/java/org/peercast/core/PeerCastServiceController.java)をコピーして使ってください。
   
