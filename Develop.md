@@ -47,7 +47,7 @@ class YourMainActivity : Activity(), PeerCastController.EventListener {
 ```
 <br>  
   
-### JSON-PRCを使ってPeerCast-YTから情報を取得するには
+### JSON-RPCを使ってPeerCast-YTから情報を取得するには
   ```kotlin
  private var rpcClient : PeerCastRpcClient? = null
 
