@@ -17,7 +17,7 @@ class YourMainActivity : Activity(), PeerCastController.EventListener {
         pecaController = PeerCastController.from(this)
 
         //開始・終了時に呼ばれるイベントリスナーを登録。
-        pecaController.addEventListener(this)
+        pecaController.eventListener = this
 
         //もし、インストールされていれば、
         if (pecaController.isInstalled) {
