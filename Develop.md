@@ -39,7 +39,15 @@ class YourMainActivity : Activity(), PeerCastController.EventListener {
         Log.i(TAG, "PeerCastが開始されました。")
     }
 
-    override fun onDisconnectService(controller: PeerCastController) {
+    /**通知を受信したとき*/
+    override fun onNotifyMessage(types: EnumSet<NotifyMessageType>, message: String){
+    }
+
+    /**チャンネルの開始などの通知を受信したとき*/
+    override fun onNotifyChannel(type: NotifyChannelType, channelId: String, channelInfo: ChannelInfo){
+    }
+
+    override fun onDisconnectService() {
         //アンバインドした後、またはサービスがKillされた場合に呼ばれます。
         Log.i(TAG, "PeerCastが停止しました。")
     }
