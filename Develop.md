@@ -1,8 +1,8 @@
-## 開発者向けの情報 (v3.1-)
+## 開発者向けの情報 (v4.0-)
    
    
 ### PeerCast for Androidを自分のアプリから制御するには
- jitpackを用いて[libpeercast](https://jitpack.io/#t-yoshi/peca-android)をインポートしてください。  
+ jitpackを用いて[libpeercast-android](https://jitpack.io/#t-yoshi/libpeercast-android)をインポートしてください。  
 PeerCastControllerでサービスに接続することができます。 
 
    ```kotlin
